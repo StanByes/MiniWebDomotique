@@ -8,7 +8,7 @@ const EVENT_TYPE_MAP = new Map([[1, "FIRE"], [2, "DOOR_OPEN"], [3, "SHUTTER_OPEN
 // We create an instance of SerialPort, allowing to read all of information sent to the specified port
 const port = new SerialPort({
   path: "/dev/ttyACM0",
-  baudRate: 9600
+  baudRate: 115200
 });
 
 // Debug to ensure port reader is working

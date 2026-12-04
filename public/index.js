@@ -142,7 +142,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const logs = requestData["logs"];
     setupLogsChart(logs);
 
-    const recentLogs = logs.slice(0, 10);
+    const recentLogs = logs.reverse().slice(0, 10);
+    console.log(recentLogs);
 
     const recentLogsBody = document.getElementById("last-actions");
     recentLogsBody.innerHTML = "";
@@ -156,7 +157,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const typeEl = document.createElement("td");
       typeEl.innerText = recentLog.type;
       const timeEl = document.createElement("td");
-      timeEl.innerText = moment(recentLog.time).format("D/MM/YYYY à H:m:ss");
+      timeEl.innerText = moment(recentLog.time).format("DD/MM/YYYY à HH:m:ss");
 
       rowEl.insertAdjacentElement("beforeend", idEl);
       rowEl.insertAdjacentElement("beforeend", typeEl);
